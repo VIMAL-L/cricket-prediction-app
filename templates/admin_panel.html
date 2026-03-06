@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Prediction - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="navbar-brand">🏏 Cricket Prediction - Admin</div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('admin_panel') }}" class="nav-link active">Panel</a>
+                <a href="{{ url_for('admin_logout') }}" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="admin-container">
+            <h1>Admin Control Panel</h1>
+
+            <div class="admin-actions">
+                <a href="{{ url_for('create_match') }}" class="btn btn-primary">Create New Match</a>
+            </div>
+
+            <h2>Active Matches</h2>
+            <div class="matches-management">
+                {% if matches %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Team A</th>
+                                <th>Team B</th>
+                                <th>Total Overs</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for match in matches %}
+                                <tr>
+                                    <td>{{ match['id'] }}</td>
+                                    <td>{{ match['team_a'] }}</td>
+                                    <td>{{ match['team_b'] }}</td>
+                                    <td>{{ match['total_overs'] }}</td>
+                                    <td>{{ match['status'] }}</td>
+                                    <td>
+                                        <a href="{{ url_for('enter_over_result', match_id=match['id']) }}" class="btn btn-secondary">Enter Over Result</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>No matches available. <a href="{{ url_for('create_match') }}">Create a new match</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

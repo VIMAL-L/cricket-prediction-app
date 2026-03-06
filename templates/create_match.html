@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Prediction - Create Match</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="navbar-brand">🏏 Cricket Prediction - Admin</div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('admin_panel') }}" class="nav-link">Panel</a>
+                <a href="{{ url_for('admin_logout') }}" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="admin-form-container">
+            <h1>Create New Match</h1>
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="admin-form">
+                <div class="form-group">
+                    <label for="team_a">Team A:</label>
+                    <input type="text" id="team_a" name="team_a" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="team_b">Team B:</label>
+                    <input type="text" id="team_b" name="team_b" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="total_overs">Total Overs:</label>
+                    <input type="number" id="total_overs" name="total_overs" min="1" max="50" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Match</button>
+                <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

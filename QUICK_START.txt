@@ -1,0 +1,225 @@
+# QUICK START GUIDE
+
+## ⚡ Installation & Setup (2 minutes)
+
+1. **Open terminal/command prompt** in the project directory
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run the application**
+   ```bash
+   python app.py
+   ```
+
+4. **Open in browser**
+   ```
+   http://localhost:5000
+   ```
+
+---
+
+## 🎮 Quick Test Flow
+
+### Scenario 1: Using as a Regular User
+
+1. **Register**
+   - Click "Register here"
+   - Username: `testuser`
+   - Password: `test123`
+
+2. **Login**
+   - Use your credentials
+
+3. **Make Predictions**
+   - Select "India vs Australia"
+   - Click "Make Predictions"
+   - Fill in: Over 1, Runs: 8, Wicket: No, Boundary: Yes
+   - Click "Submit Prediction"
+   - You have 30 seconds!
+
+4. **Check Dashboard**
+   - See your predictions and rank
+
+5. **View Leaderboard**
+   - See where you rank
+
+---
+
+### Scenario 2: Using as Admin
+
+1. **Login as Admin**
+   - Go to Admin Login (link at bottom of user login)
+   - Username: `admin`
+   - Password: `admin123`
+
+2. **Create a Match**
+   - Click "Create New Match"
+   - Team A: `India`
+   - Team B: `Australia`
+   - Total Overs: `20`
+   - Click "Create Match"
+
+3. **Enter Over Results**
+   - Click "Enter Over Result" for the match
+   - Over Number: `1`
+   - Runs: `8`
+   - Wicket: `No`
+   - Boundary: `Yes`
+   - Click "Submit Over Result"
+   - **Points automatically calculated and awarded to users!**
+
+4. **Verify Results**
+   - Logout as admin
+   - Login as testuser
+   - Check dashboard to see points awarded
+
+---
+
+## 📊 Points Calculation Example
+
+**User Prediction:**
+- Runs: 8
+- Wicket: No
+- Boundary: Yes
+
+**Actual Result:**
+- Runs: 8
+- Wicket: No
+- Boundary: Yes
+
+**Points Awarded:**
+- Runs (8 = 8, within ±1): +10 points
+- Wicket (No = No): +25 points
+- Boundary (Yes = Yes): +15 points
+- **Total: 50 points** ✓
+
+---
+
+## 👥 Features Summary
+
+### User Section
+- ✅ Registration with validation
+- ✅ Secure login
+- ✅ Make predictions for overs
+- ✅ 30-second timer (auto-closes predictions)
+- ✅ Dashboard with stats and history
+- ✅ Leaderboard with rankings
+- ✅ Real-time point calculation
+
+### Admin Section
+- ✅ Admin login
+- ✅ Create new matches
+- ✅ Enter over results
+- ✅ Automatic point calculation
+- ✅ Manage matches
+
+---
+
+## 🔐 Default Admin Credentials
+
+- **Username:** `admin`
+- **Password:** `admin123`
+
+⚠️ Change these in production!
+
+---
+
+## 🗄️ Database Tables
+
+**users** - User accounts and total points
+**matches** - Cricket matches
+**predictions** - User predictions with points
+**actual_overs** - Actual match results
+
+Database auto-created on first run as `database.db`
+
+---
+
+## 🚨 Troubleshooting
+
+**Port 5000 already in use?**
+- Edit `app.py`, change `port=5000` to `port=5001`
+
+**Database error?**
+- Delete `database.db` and restart app
+
+**Module not found?**
+- Run: `pip install -r requirements.txt`
+
+**Timer not working?**
+- Check browser console for JavaScript errors
+- Ensure JavaScript is enabled
+
+---
+
+## 📝 File Structure
+
+```
+game/
+├── app.py                    ← Main Flask app
+├── database.db               ← SQLite database (auto-created)
+├── requirements.txt          ← Python packages
+├── README.md                 ← Full documentation
+├── QUICK_START.txt           ← This file
+├── templates/
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── predict.html
+│   ├── leaderboard.html
+│   ├── admin_login.html
+│   ├── admin_panel.html
+│   ├── create_match.html
+│   └── enter_over_result.html
+└── static/
+    ├── style.css
+    ├── script.js
+    └── timer.js
+```
+
+---
+
+## ✨ Key Technology Details
+
+- **Framework:** Flask 2.3.3
+- **Database:** SQLite (built-in, no setup needed)
+- **Password Security:** SHA-256 hashing
+- **Frontend:** Vanilla HTML/CSS/JavaScript (no external dependencies)
+- **Styling:** Responsive CSS Grid Layout
+- **Timer:** Pure JavaScript countdown
+
+---
+
+## 🎯 Points Calculation Rules
+
+| Prediction Type | Correct | Wrong | Notes |
+|---|---|---|---|
+| Runs | +10 | 0 | Within ±1 of actual |
+| Wicket | +25 | -5 | Exact match required |
+| Boundary | +15 | -5 | Exact match required |
+
+Max points per over: **50** (all correct)
+Min points per over: **-10** (all wrong)
+
+---
+
+## 🌐 Browser Compatibility
+
+- Chrome ✓
+- Firefox ✓
+- Safari ✓
+- Edge ✓
+- Opera ✓
+
+---
+
+## 🔄 Complete User Journey
+
+User Registers → Logs In → Selects Match → Makes Predictions → Timer Counts Down → Predicts Before Timer Ends → Admin Enters Results → Points Auto-Calculated → User Sees Points → Ranks on Leaderboard
+
+---
+
+Enjoy the game! 🏏

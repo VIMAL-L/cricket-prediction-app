@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Prediction - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="navbar-brand">🏏 Cricket Prediction</div>
+            <div class="navbar-menu">
+                <a href="{{ url_for('dashboard') }}" class="nav-link active">Dashboard</a>
+                <a href="{{ url_for('leaderboard') }}" class="nav-link">Leaderboard</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="user-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Username</div>
+                    <div class="stat-value">{{ user['username'] }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Points</div>
+                    <div class="stat-value">{{ user['points'] }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Your Rank</div>
+                    <div class="stat-value">#{{ rank }}</div>
+                </div>
+            </div>
+
+            <h2>Available Matches</h2>
+            <div class="matches-grid">
+                {% if matches %}
+                    {% for match in matches %}
+                        <div class="match-card">
+                            <div class="match-title">{{ match['team_a'] }} vs {{ match['team_b'] }}</div>
+                            <div class="match-info">Total Overs: {{ match['total_overs'] }}</div>
+                            <a href="{{ url_for('predict', match_id=match['id']) }}" class="btn btn-secondary">Make Predictions</a>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No active matches available.</p>
+                {% endif %}
+            </div>
+
+            <h2>Your Predictions</h2>
+            <div class="predictions-table">
+                {% if predictions %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Match</th>
+                                <th>Over</th>
+                                <th>Runs Predicted</th>
+                                <th>Wicket</th>
+                                <th>Boundary</th>
+                                <th>Actual Runs</th>
+                                <th>Actual Wicket</th>
+                                <th>Actual Boundary</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in predictions %}
+                                <tr>
+                                    <td>{{ pred['team_a'] }} vs {{ pred['team_b'] }}</td>
+                                    <td>{{ pred['over_number'] }}</td>
+                                    <td>{{ pred['runs_predicted'] }}</td>
+                                    <td>{{ pred['wicket_predicted'] }}</td>
+                                    <td>{{ pred['boundary_predicted'] }}</td>
+                                    <td>{{ pred['runs'] if pred['runs'] else '-' }}</td>
+                                    <td>{{ pred['wicket'] if pred['wicket'] else '-' }}</td>
+                                    <td>{{ pred['boundary'] if pred['boundary'] else '-' }}</td>
+                                    <td class="points-cell {% if pred['points'] and pred['points'] > 0 %}positive{% elif pred['points'] and pred['points'] < 0 %}negative{% endif %}">
+                                        {{ pred['points'] if pred['points'] else '-' }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>You haven't made any predictions yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
